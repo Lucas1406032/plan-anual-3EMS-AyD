@@ -1,0 +1,1416 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Planificación Anual · Matemática CTA · 3° EMS CAD</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f2eb;
+    --ink: #1a1714;
+    --muted: #7a7268;
+    --rule: #d4cec4;
+    --geo-col: #1a6b5a;
+    --geo-bg: #edf7f4;
+    --con-col: #4a2db5;
+    --con-bg: #f0edfb;
+    --dis-col: #c07a16;
+    --dis-bg: #fdf5e8;
+    --accent: #e8b84b;
+    --card: #ffffff;
+    --shadow: 0 2px 16px rgba(26,23,20,0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 3rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .site-header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border: 40px solid var(--accent);
+    border-radius: 50%;
+    opacity: .12;
+  }
+  .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 200px;
+    width: 160px; height: 160px;
+    background: var(--accent);
+    opacity: .06;
+    transform: rotate(45deg);
+  }
+  .header-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: .75rem;
+  }
+  .header-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.1;
+    margin-bottom: .5rem;
+  }
+  .header-sub {
+    font-size: .85rem;
+    color: #a09890;
+    letter-spacing: .04em;
+  }
+  .header-meta {
+    display: flex;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 100px;
+    padding: .35rem 1rem;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #c8c0b8;
+  }
+
+  /* ── PROGRESS BAR ── */
+  .progress-section {
+    background: var(--ink);
+    padding: 0 2rem 2rem;
+    border-bottom: 3px solid var(--accent);
+  }
+  .progress-label {
+    font-size: .65rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #6a6058;
+    margin-bottom: .6rem;
+  }
+  .progress-track {
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 3px;
+    display: flex;
+    gap: 3px;
+    overflow: hidden;
+  }
+  .progress-seg {
+    height: 100%;
+    border-radius: 2px;
+    transition: opacity .3s;
+  }
+  .progress-seg.geo { background: var(--geo-col); flex: 14; }
+  .progress-seg.con { background: var(--con-col); flex: 10; }
+  .progress-seg.dis { background: var(--dis-col); flex: 8; }
+  .progress-weeks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: .5rem;
+    font-size: .65rem;
+    color: #6a6058;
+    flex-wrap: wrap;
+    gap: .4rem;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+  /* ── TOP ACTIONS ── */
+  .top-actions {
+    display: flex;
+    gap: .75rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .55rem 1.25rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: var(--card);
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .btn:hover { border-color: var(--ink); color: var(--ink); }
+  .btn-primary {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #2d2926; color: var(--bg); }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+  @media (max-width: 640px) { .overview-grid { grid-template-columns: 1fr; } }
+
+  .ov-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border-top: 4px solid transparent;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .ov-card:hover { transform: translateY(-3px); box-shadow: 0 8px 28px rgba(26,23,20,0.13); }
+  .ov-card.geo { border-color: var(--geo-col); }
+  .ov-card.con { border-color: var(--con-col); }
+  .ov-card.dis { border-color: var(--dis-col); }
+  .ov-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.8rem;
+    line-height: 1;
+    margin-bottom: .25rem;
+  }
+  .ov-card.geo .ov-num { color: var(--geo-col); }
+  .ov-card.con .ov-num { color: var(--con-col); }
+  .ov-card.dis .ov-num { color: var(--dis-col); }
+  .ov-unit { font-size: .65rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .ov-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-top: .75rem;
+  }
+  .ov-hint { font-size: .72rem; color: var(--muted); margin-top: .25rem; }
+
+  /* ── SECTION BLOCK ── */
+  .section-block {
+    margin-bottom: 2.5rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 1.75rem;
+    cursor: pointer;
+    user-select: none;
+    transition: filter .15s;
+    position: relative;
+  }
+  .section-header:hover { filter: brightness(.96); }
+
+  .section-block.geo .section-header { background: var(--geo-bg); border-left: 5px solid var(--geo-col); }
+  .section-block.con .section-header { background: var(--con-bg); border-left: 5px solid var(--con-col); }
+  .section-block.dis .section-header { background: var(--dis-bg); border-left: 5px solid var(--dis-col); }
+
+  .section-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: grid; place-items: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+  .geo .section-icon { background: var(--geo-col); }
+  .con .section-icon { background: var(--con-col); }
+  .dis .section-icon { background: var(--dis-col); }
+
+  .section-title-wrap { flex: 1; }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+  }
+  .section-weeks-badge {
+    font-size: .67rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: .1rem;
+  }
+
+  .chevron {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(0,0,0,.08);
+    display: grid; place-items: center;
+    transition: transform .3s;
+    flex-shrink: 0;
+    font-size: .8rem;
+  }
+  .section-block.open .chevron { transform: rotate(180deg); }
+
+  /* ── SECTION BODY ── */
+  .section-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1);
+    background: var(--card);
+  }
+  .section-block.open .section-body { max-height: 6000px; }
+  .section-body-inner { padding: 1.75rem; }
+
+  /* ── TABS ── */
+  .tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .45rem 1rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+  .geo .tab-btn.active { background: var(--geo-col); border-color: var(--geo-col); color: #fff; }
+  .con .tab-btn.active { background: var(--con-col); border-color: var(--con-col); color: #fff; }
+  .dis .tab-btn.active { background: var(--dis-col); border-color: var(--dis-col); color: #fff; }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; animation: fadeIn .3s ease; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform: none; } }
+
+  /* ── CONTENT STYLES ── */
+  .subsection-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .8rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .content-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .content-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    font-size: .83rem;
+    line-height: 1.5;
+    padding: .7rem 1rem;
+    background: var(--bg);
+    border-radius: 8px;
+  }
+  .content-list li .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: .4rem;
+  }
+  .geo .content-list li .dot { background: var(--geo-col); }
+  .con .content-list li .dot { background: var(--con-col); }
+  .dis .content-list li .dot { background: var(--dis-col); }
+
+  /* objectives grid */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+  @media (max-width: 600px) { .obj-grid { grid-template-columns: 1fr; } }
+
+  .obj-card {
+    border-radius: 10px;
+    border: 1.5px solid var(--rule);
+    padding: 1rem 1.1rem;
+    font-size: .8rem;
+  }
+  .obj-label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: .72rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .5rem;
+  }
+  .geo .obj-label { color: var(--geo-col); }
+  .con .obj-label { color: var(--con-col); }
+  .dis .obj-label { color: var(--dis-col); }
+
+  .obj-text { color: var(--ink); line-height: 1.55; }
+
+  .indicators-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: .4rem;
+    margin-top: .75rem;
+  }
+  .indicators-list li {
+    font-size: .78rem;
+    padding: .45rem .7rem;
+    border-radius: 6px;
+    line-height: 1.5;
+    display: flex; gap: .5rem; align-items: flex-start;
+  }
+  .geo .indicators-list li { background: var(--geo-bg); }
+  .con .indicators-list li { background: var(--con-bg); }
+  .dis .indicators-list li { background: var(--dis-bg); }
+  .indicators-list li::before { content: '→'; flex-shrink:0; font-size: .72rem; margin-top: .15rem; }
+  .geo .indicators-list li::before { color: var(--geo-col); }
+  .con .indicators-list li::before { color: var(--con-col); }
+  .dis .indicators-list li::before { color: var(--dis-col); }
+
+  /* weekly timeline */
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+  }
+  .week-row {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 1rem;
+    align-items: center;
+  }
+  .week-label {
+    font-size: .68rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-align: right;
+  }
+  .week-bar-wrap { position: relative; }
+  .week-bar {
+    height: 28px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding: 0 .75rem;
+    font-size: .72rem;
+    color: white;
+    font-weight: 500;
+    letter-spacing: .03em;
+    position: relative;
+    overflow: hidden;
+  }
+  .week-bar::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 40%; height: 100%;
+    background: linear-gradient(to right, transparent, rgba(255,255,255,.15));
+  }
+  .geo .week-bar { background: var(--geo-col); }
+  .con .week-bar { background: var(--con-col); }
+  .dis .week-bar { background: var(--dis-col); }
+
+  /* methodology callout */
+  .method-box {
+    background: var(--bg);
+    border-radius: 10px;
+    padding: 1.2rem 1.3rem;
+    border-left: 3px solid var(--accent);
+    margin-bottom: 1rem;
+    font-size: .82rem;
+    line-height: 1.65;
+    color: var(--ink);
+  }
+  .method-box strong { font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  /* ── BIBLIOGRAPHY SECTION ── */
+  .bib-section {
+    margin-top: 3rem;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .bib-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem 1.75rem;
+    background: var(--ink);
+    cursor: pointer;
+    user-select: none;
+    color: var(--bg);
+  }
+  .bib-header-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    flex: 1;
+  }
+  .bib-header-sub { font-size: .72rem; color: #a09890; letter-spacing: .05em; }
+  .bib-chevron {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    display: grid; place-items: center;
+    transition: transform .3s;
+    font-size: .8rem;
+    color: var(--bg);
+  }
+  .bib-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .45s cubic-bezier(.4,0,.2,1);
+    background: var(--card);
+  }
+  .bib-body-inner { padding: 1.75rem; }
+
+  .bib-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+  .bib-tab-btn {
+    font-family: 'DM Mono', monospace;
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    padding: .45rem 1rem;
+    border: 1.5px solid var(--rule);
+    border-radius: 100px;
+    background: transparent;
+    cursor: pointer;
+    color: var(--muted);
+    transition: all .2s;
+  }
+  .bib-tab-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .bib-card {
+    background: var(--bg);
+    border-radius: 8px;
+    padding: .9rem 1rem;
+    font-size: .8rem;
+  }
+  .bib-badge {
+    display: inline-block;
+    font-size: .65rem;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .08em;
+    padding: .15rem .55rem;
+    border-radius: 4px;
+    margin-bottom: .4rem;
+  }
+  .bib-libro { background: var(--con-bg); color: var(--con-col); }
+  .bib-digital { background: var(--geo-bg); color: var(--geo-col); }
+  .bib-inst { background: var(--dis-bg); color: var(--dis-col); }
+  .bib-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: .82rem; margin-bottom: .15rem; }
+  .bib-author { color: var(--muted); font-size: .76rem; margin-bottom: .3rem; }
+  .bib-link {
+    font-size: .73rem;
+    color: var(--con-col);
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .bib-link:hover { text-decoration: underline; }
+  .bib-panel { display: none; }
+
+  /* ── FOOTER ── */
+  .site-footer {
+    background: var(--ink);
+    color: #6a6058;
+    text-align: center;
+    padding: 2rem;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-top: 2rem;
+  }
+
+  /* ── PRINT ── */
+  @media print {
+    .top-actions, .bib-section { display: none; }
+    .section-body { max-height: none !important; }
+    .section-block { page-break-inside: avoid; }
+    .tab-panel { display: block !important; }
+    .tabs { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-tag">Versión Final · Comisión de Programa</div>
+  <h1 class="header-title">Planificación Anual<br><em>Matemática CTA</em></h1>
+  <div class="header-sub">3° EMS — Ciencia, Arte y Diseño (CAD) · DGES</div>
+  <div class="header-meta">
+    <span class="meta-pill">3 horas semanales</span>
+    <span class="meta-pill">32 semanas totales</span>
+    <span class="meta-pill">3 bloques temáticos</span>
+    <span class="meta-pill">Profesor: Lucas Barboza</span>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div class="progress-section">
+  <div class="progress-label">Distribución de semanas por bloque</div>
+  <div class="progress-track">
+    <div class="progress-seg geo" title="Geometría del Espacio: 14 semanas"></div>
+    <div class="progress-seg con" title="Cónicas: 10 semanas"></div>
+    <div class="progress-seg dis" title="Diseño digital: 8 semanas"></div>
+  </div>
+  <div class="progress-weeks">
+    <span style="color:#1a6b5a">■ Geometría del Espacio (14 sem)</span>
+    <span style="color:#4a2db5">■ Cónicas (10 sem)</span>
+    <span style="color:#c07a16">■ Matemática y diseño digital (8 sem)</span>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="main">
+
+  <div class="top-actions">
+    <button class="btn" onclick="expandAll()">Expandir todo</button>
+    <button class="btn" onclick="collapseAll()">Contraer todo</button>
+    <button class="btn btn-primary" onclick="window.print()">⎙ Imprimir</button>
+  </div>
+
+  <!-- OVERVIEW CARDS -->
+  <div class="overview-grid">
+    <div class="ov-card geo" onclick="toggleSection('geo-block')">
+      <div class="ov-num">14</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Geometría del Espacio</div>
+      <div class="ov-hint">Rectas · Planos · Poliedros · Áreas y volúmenes</div>
+    </div>
+    <div class="ov-card con" onclick="toggleSection('con-block')">
+      <div class="ov-num">10</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Cónicas</div>
+      <div class="ov-hint">Circunferencia · Parábola · Elipse · Hipérbola</div>
+    </div>
+    <div class="ov-card dis" onclick="toggleSection('dis-block')">
+      <div class="ov-num">8</div>
+      <div class="ov-unit">semanas</div>
+      <div class="ov-name">Matemática y Diseño Digital</div>
+      <div class="ov-hint">Diseño CAD · Geometría fractal · Modelado 3D</div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 1: GEOMETRÍA DEL ESPACIO
+  ═══════════════════════════════════════════ -->
+  <div class="section-block geo" id="geo-block">
+    <div class="section-header" onclick="toggleSection('geo-block')">
+      <div class="section-icon">🧊</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Geometría del Espacio</div>
+        <div class="section-weeks-badge">14 semanas · 42 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs geo">
+          <button class="tab-btn active" onclick="switchTab(this,'geo','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'geo','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'geo','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'geo','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'geo','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="geo-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Rectas en el espacio:</strong> posiciones relativas de rectas y planos. Paralelismo y ortogonalidad.</li>
+            <li><span class="dot"></span><strong>Secciones planas en poliedros:</strong> distancias y ángulos entre elementos del espacio.</li>
+            <li><span class="dot"></span><strong>Áreas y volúmenes:</strong> prismas, pirámides, cilindros, conos, esferas y poliedros regulares (los cinco sólidos de Platón).</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="geo-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Teorema de Pitágoras.</li>
+            <li><span class="dot"></span>Criterios de congruencia y semejanza.</li>
+            <li><span class="dot"></span>Trigonometría: seno, coseno, tangente.</li>
+            <li><span class="dot"></span>Fórmulas de área de figuras planas básicas. Fórmulas de volumen y área superficial de prismas y pirámides.</li>
+            <li><span class="dot"></span>Elementos del sólido: caras, vértices y aristas. Propiedades de polígonos regulares.</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="geo-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Posiciones relativas</div>
+              <div class="obj-text">Reconocer y describir posiciones relativas entre puntos, rectas y planos en el espacio.</div>
+              <ul class="indicators-list">
+                <li>Identifica casos de intersección, paralelismo y ortogonalidad entre rectas y planos</li>
+                <li>Representa gráficamente configuraciones espaciales y sus proyecciones ortogonales</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Relaciones métricas</div>
+              <div class="obj-text">Aplicar relaciones métricas entre elementos geométricos del espacio.</div>
+              <ul class="indicators-list">
+                <li>Calcula distancias y ángulos entre puntos, rectas y planos en situaciones concretas</li>
+                <li>Emplea propiedades de figuras 2D y 3D en la resolución de problemas espaciales</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Figuras y cuerpos del espacio</div>
+              <div class="obj-text">Analizar propiedades métricas y geométricas en figuras y cuerpos del espacio, incluyendo los poliedros regulares.</div>
+              <ul class="indicators-list">
+                <li>Determina longitudes, áreas y volúmenes de prismas, pirámides, cilindros, conos y esferas</li>
+                <li>Reconoce y describe los cinco poliedros regulares (sólidos de Platón)</li>
+                <li>Calcula diagonales, ángulos y relaciones métricas del tetraedro, hexaedro y octaedro</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="geo-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Inicio con representaciones visuales:</strong> Comenzar con manipulaciones dinámicas que permitan comprender intuitivamente las posiciones relativas entre rectas y planos antes de formalizar definiciones, aprovechando modelos físicos, maquetas o software 3D para favorecer la percepción espacial.
+          </div>
+          <div class="method-box">
+            <strong>Problemas concretos y métricas:</strong> Abordar las relaciones métricas (distancias y ángulos) a partir de problemas donde sea necesario interpretar cotas, calcular pendientes o determinar la orientación de elementos estructurales, conectando con el campo arquitectónico y del diseño.
+          </div>
+          <div class="method-box">
+            <strong>Exploración de poliedros:</strong> Enriquecer el estudio mediante la exploración de desarrollos planos, cortes y secciones planas, facilitando la comprensión de la relación entre volumen, área y forma.
+          </div>
+          <div class="method-box">
+            <strong>Estimación y argumentación:</strong> Incluir tareas de estimación, comparación y argumentación, evitando el énfasis exclusivo en fórmulas y promoviendo la interpretación geométrica de cada procedimiento.
+          </div>
+          <div class="method-box">
+            <strong>Herramientas digitales:</strong> Usar software 3D (GeoGebra, Tinkercad, SketchUp) para rotar, descomponer y reconstruir figuras, validar cálculos, explorar casos límite y fortalecer la intuición espacial necesaria en el campo del diseño.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="geo-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Rectas y planos en el espacio · Posiciones relativas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Paralelismo y ortogonalidad · Representación gráfica</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Proyecciones ortogonales · Vistas y planos de trabajo</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Distancias y ángulos en el espacio</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Secciones planas en poliedros · Desarrollos planos</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Prismas y pirámides · Áreas y volúmenes</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Cilindros y conos · Áreas y volúmenes</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Esfera · Área superficial y volumen</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 9</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Poliedros regulares · Los cinco sólidos de Platón</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 10</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Tetraedro y hexaedro · Diagonales y relaciones métricas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 11</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Octaedro · Ejes de simetría · Propiedades características</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 12</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Modelado 3D con software · Prismas y pirámides digitales</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 13</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Transformaciones en el espacio · Traslación, rotación y escalado</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 14</div>
+              <div class="week-bar-wrap"><div class="week-bar geo">Integración · Problemas de diseño aplicado</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 2: CÓNICAS
+  ═══════════════════════════════════════════ -->
+  <div class="section-block con" id="con-block">
+    <div class="section-header" onclick="toggleSection('con-block')">
+      <div class="section-icon">⊙</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Cónicas</div>
+        <div class="section-weeks-badge">10 semanas · 30 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs con">
+          <button class="tab-btn active" onclick="switchTab(this,'con','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'con','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'con','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'con','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'con','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="con-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Circunferencia:</strong> definición como lugar geométrico; ecuación canónica y general; posiciones relativas (recta–circunferencia, dos circunferencias); tangentes.</li>
+            <li><span class="dot"></span><strong>Parábola:</strong> definición como lugar geométrico; ecuación canónica (eje horizontal y vertical); relación con la ecuación general; aplicaciones físicas y técnicas.</li>
+            <li><span class="dot"></span><strong>Elipse:</strong> definición como lugar geométrico; ecuación canónica; parámetros a, b, c; excentricidad; relación con la ecuación general; aplicaciones.</li>
+            <li><span class="dot"></span><strong>Hipérbola:</strong> definición como lugar geométrico; ecuación canónica; orientación y asíntotas; relación con la ecuación general; aplicaciones técnicas.</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="con-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Coordenadas cartesianas. Distancia entre dos puntos. Punto medio.</li>
+            <li><span class="dot"></span>Ecuación de la recta. Distancia de un punto a una recta.</li>
+            <li><span class="dot"></span>Asíntotas.</li>
+            <li><span class="dot"></span>Método de completar cuadrados.</li>
+            <li><span class="dot"></span>Teorema de Pitágoras.</li>
+            <li><span class="dot"></span>Lugar geométrico. Circunferencia (conocimientos básicos previos).</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="con-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Circunferencia</div>
+              <div class="obj-text">Reconocer la circunferencia como lugar geométrico, deducir su ecuación y analizar posiciones relativas.</div>
+              <ul class="indicators-list">
+                <li>Deduce la ecuación canónica a partir de la distancia punto-centro</li>
+                <li>Transforma ecuación general a canónica por completación de cuadrados</li>
+                <li>Determina tangentes y analiza posiciones relativas con rectas y otras circunferencias</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Parábola</div>
+              <div class="obj-text">Reconocer la parábola como lugar geométrico, deducir su ecuación y aplicarla a situaciones técnicas.</div>
+              <ul class="indicators-list">
+                <li>Deduce la ecuación canónica a partir de la equidistancia foco-directriz</li>
+                <li>Representa parábolas con eje horizontal o vertical</li>
+                <li>Aplica la propiedad reflectante en problemas técnicos (antenas, reflectores)</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Elipse</div>
+              <div class="obj-text">Reconocer la elipse como lugar geométrico, analizar sus parámetros y aplicarla a situaciones reales.</div>
+              <ul class="indicators-list">
+                <li>Deduce la ecuación canónica a partir de la suma constante de distancias</li>
+                <li>Calcula los parámetros a, b y c verificando a² = b² + c²</li>
+                <li>Calcula e interpreta la excentricidad como medida de la "aplanación"</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Hipérbola</div>
+              <div class="obj-text">Reconocer la hipérbola como lugar geométrico, analizar su orientación y asíntotas.</div>
+              <ul class="indicators-list">
+                <li>Deduce la ecuación canónica a partir de la diferencia constante de distancias</li>
+                <li>Determina orientación (horizontal/vertical) y ecuaciones de las asíntotas</li>
+                <li>Calcula los parámetros verificando c² = a² + b²</li>
+                <li>Modela situaciones reales con trayectorias hiperbólicas (ondas, GPS, órbitas)</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Forma canónica ↔ general</div>
+              <div class="obj-text">Establecer la relación entre la ecuación canónica y la ecuación general para cada cónica.</div>
+              <ul class="indicators-list">
+                <li>Identifica el tipo de cónica a partir de una ecuación general de segundo grado</li>
+                <li>Transforma la ecuación general a canónica mediante completación de cuadrados</li>
+                <li>Verifica la correspondencia mediante representación gráfica o software</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Representación y modelización</div>
+              <div class="obj-text">Representar gráficamente las cónicas y aplicarlas a la modelización de situaciones geométricas, físicas y técnicas.</div>
+              <ul class="indicators-list">
+                <li>Representa correctamente cada cónica en el plano cartesiano</li>
+                <li>Valida construcciones con software de geometría dinámica</li>
+                <li>Modela situaciones físicas o técnicas (arcos, cúpulas, reflectores, trayectorias)</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="con-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Inicio desde el lugar geométrico:</strong> Comenzar con el significado de cada cónica como lugar geométrico, promoviendo que el estudiantado descubra la forma a partir de construcciones y exploraciones dinámicas antes de trabajar con ecuaciones.
+          </div>
+          <div class="method-box">
+            <strong>Álgebra desde la geometría:</strong> Alternar la manipulación geométrica con el análisis algebraico para que la deducción de las ecuaciones canónicas surja de la definición y no como una fórmula a memorizar.
+          </div>
+          <div class="method-box">
+            <strong>Software dinámico:</strong> Usar GeoGebra para comprender cómo los parámetros influyen en la forma, orientación y posición de cada cónica, permitiendo validar conjeturas y visualizar focos, directrices y ejes.
+          </div>
+          <div class="method-box">
+            <strong>Completación de cuadrados con sentido:</strong> Abordar la relación entre ecuación general y canónica mediante tareas donde el grupo transforme expresiones y verifique los resultados gráficamente, evitando la mecanización del procedimiento.
+          </div>
+          <div class="method-box">
+            <strong>Modelización aplicada al diseño:</strong> Integrar situaciones físicas y técnicas (arcos parabólicos, órbitas elípticas, trayectorias hiperbólicas, cúpulas) para que las cónicas tengan significado aplicado en el campo del arte y el diseño.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="con-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Circunferencia · Definición, ecuación canónica, parámetros</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Circunferencia · Ecuación general, tangentes y posiciones relativas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Parábola · Definición geométrica, ecuación canónica, foco y directriz</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Parábola · Ecuación general, orientaciones, aplicaciones técnicas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Elipse · Definición, ecuación canónica, parámetros a, b, c</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Elipse · Excentricidad, ecuación general, aplicaciones</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Hipérbola · Definición geométrica, ecuación canónica, asíntotas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Hipérbola · Orientación, ecuación general, aplicaciones técnicas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 9</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Identificación de cónicas a partir de la ecuación general</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 10</div>
+              <div class="week-bar-wrap"><div class="week-bar con">Integración · Modelización con cónicas en diseño y arquitectura</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BLOQUE 3: MATEMÁTICA Y DISEÑO DIGITAL
+  ═══════════════════════════════════════════ -->
+  <div class="section-block dis" id="dis-block">
+    <div class="section-header" onclick="toggleSection('dis-block')">
+      <div class="section-icon">🎨</div>
+      <div class="section-title-wrap">
+        <div class="section-title">Matemática y Herramientas de Diseño Digital</div>
+        <div class="section-weeks-badge">8 semanas · 24 horas clase</div>
+      </div>
+      <div class="chevron">▾</div>
+    </div>
+    <div class="section-body">
+      <div class="section-body-inner">
+        <div class="tabs dis">
+          <button class="tab-btn active" onclick="switchTab(this,'dis','contenidos')">Contenidos</button>
+          <button class="tab-btn" onclick="switchTab(this,'dis','previos')">Conocimientos previos</button>
+          <button class="tab-btn" onclick="switchTab(this,'dis','objetivos')">Objetivos & Evaluación</button>
+          <button class="tab-btn" onclick="switchTab(this,'dis','metodologia')">Metodología</button>
+          <button class="tab-btn" onclick="switchTab(this,'dis','cronograma')">Cronograma</button>
+        </div>
+
+        <!-- CONTENIDOS -->
+        <div class="tab-panel active" id="dis-contenidos">
+          <div class="subsection-title">Contenidos del bloque</div>
+          <ul class="content-list">
+            <li><span class="dot"></span><strong>Resolución de Problemas de Diseño:</strong> modelado tridimensional, transformaciones (traslación, rotación, escalado), relaciones trigonométricas y métricas aplicadas al diseño. Integración con cónicas y posiciones relativas en el espacio.</li>
+            <li><span class="dot"></span><strong>Geometría Fractal:</strong> autosimilitud, recursividad y generación de complejidad a partir de reglas simples. Fractales en la naturaleza y la arquitectura. Construcción de figuras fractales básicas (triángulo de Sierpinski, copo de Koch, cuadrado de Mandelbrot).</li>
+          </ul>
+        </div>
+
+        <!-- PREVIOS -->
+        <div class="tab-panel" id="dis-previos">
+          <div class="subsection-title">Conocimientos previos requeridos</div>
+          <ul class="content-list">
+            <li><span class="dot"></span>Fundamentos de geometría plana y espacial (bloque anterior).</li>
+            <li><span class="dot"></span>Transformaciones isométricas y de semejanza.</li>
+            <li><span class="dot"></span>Relaciones trigonométricas.</li>
+            <li><span class="dot"></span>Distancia entre puntos y elementos geométricos.</li>
+            <li><span class="dot"></span>Cónicas (bloque anterior).</li>
+            <li><span class="dot"></span>Recursividad e iteraciones.</li>
+          </ul>
+        </div>
+
+        <!-- OBJETIVOS -->
+        <div class="tab-panel" id="dis-objetivos">
+          <div class="subsection-title">Objetivos de aprendizaje e indicadores</div>
+          <div class="obj-grid">
+
+            <div class="obj-card">
+              <div class="obj-label">Representación con diseño digital</div>
+              <div class="obj-text">Representar objetos geométricos utilizando herramientas de diseño digital.</div>
+              <ul class="indicators-list">
+                <li>Modela objetos tridimensionales simples (prismas, cilindros, pirámides, esferas, poliedros) usando extrusión, revolución u otras herramientas</li>
+                <li>Ajusta dimensiones, proporciones y posiciones respetando coherencia geométrica</li>
+                <li>Utiliza vistas, planos de trabajo y sistemas de referencia para organizar el diseño</li>
+                <li>Emplea herramientas de transformación para modificar objetos, justificando los cambios</li>
+                <li>Verifica exactitud mediante cotejo de medidas, distancias, ángulos o relaciones</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Métricas y trigonometría en diseño</div>
+              <div class="obj-text">Utilizar relaciones métricas y trigonométricas para el diseño de figuras y estructuras.</div>
+              <ul class="indicators-list">
+                <li>Emplea relaciones trigonométricas para definir inclinaciones, pendientes y diagonales</li>
+                <li>Calcula y verifica ángulos, distancias y proporciones</li>
+                <li>Relaciona medidas digitales con expresiones algebraicas y trigonométricas</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Cónicas en diseño y arquitectura</div>
+              <div class="obj-text">Modelar superficies y volúmenes a partir de secciones cónicas y sus propiedades.</div>
+              <ul class="indicators-list">
+                <li>Dibuja y analiza elipses, parábolas e hipérbolas en contexto arquitectónico (arcos, cúpulas, reflectores)</li>
+                <li>Relaciona la forma de las secciones con los parámetros de sus ecuaciones</li>
+                <li>Construye modelos 3D de estructuras que contienen cónicas o superficies derivadas</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Resolución de problemas de diseño</div>
+              <div class="obj-text">Resolver problemas de diseño aplicando conceptos matemáticos y herramientas digitales.</div>
+              <ul class="indicators-list">
+                <li>Aplica razonamiento matemático en la generación y evaluación de soluciones de diseño</li>
+                <li>Justifica sus decisiones con argumentos geométricos, métricos o trigonométricos</li>
+              </ul>
+            </div>
+
+            <div class="obj-card">
+              <div class="obj-label">Geometría fractal</div>
+              <div class="obj-text">Explorar la geometría fractal como recurso para el diseño y la representación de estructuras autosimilares.</div>
+              <ul class="indicators-list">
+                <li>Reconoce autosimilitud, recursividad y complejidad generada por reglas simples</li>
+                <li>Analiza fractales en la naturaleza y la arquitectura, interpretando patrones y proporciones</li>
+                <li>Construye figuras fractales básicas (Sierpinski, copo de Koch, Mandelbrot) con herramientas digitales</li>
+                <li>Integra principios fractales en la creación de composiciones o estructuras de diseño</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- METODOLOGÍA -->
+        <div class="tab-panel" id="dis-metodologia">
+          <div class="subsection-title">Sugerencias metodológicas</div>
+          <div class="method-box">
+            <strong>Problemas de diseño como punto de partida:</strong> Originar secuencias de trabajo en problemas que puedan modelarse digitalmente, para que el estudiantado reconozca la utilidad de la matemática en situaciones de diseño reales o simuladas.
+          </div>
+          <div class="method-box">
+            <strong>Integración con los bloques anteriores:</strong> Vincular actividades con Geometría del Espacio y Cónicas: representar objetos 3D, usar vistas y planos, verificar distancias y ángulos, aplicar traslaciones, rotaciones, escalados y superficies cónicas como oportunidades naturales de consolidación.
+          </div>
+          <div class="method-box">
+            <strong>El software como extensión del razonamiento:</strong> Concebir las herramientas digitales (GeoGebra, Tinkercad, SketchUp, Onshape) como extensión del razonamiento matemático y no como sustituto. El estudiantado debe contrastar resultados, verificar medidas, analizar alternativas y justificar sus decisiones.
+          </div>
+          <div class="method-box">
+            <strong>Patrones, recursividad y fractales:</strong> Incorporar actividades de análisis de regularidades y cantidades de pasos que conecten la geometría fractal con la idea de proceso iterativo, valorando tanto el potencial estético como el estructural de estas formas.
+          </div>
+          <div class="method-box">
+            <strong>Reflexión final:</strong> Cerrar cada actividad con explicaciones breves, comparaciones entre modelos o análisis de errores, consolidando las conexiones entre el problema inicial, la representación digital y los conceptos matemáticos implicados.
+          </div>
+        </div>
+
+        <!-- CRONOGRAMA -->
+        <div class="tab-panel" id="dis-cronograma">
+          <div class="subsection-title">Distribución semanal sugerida</div>
+          <div class="timeline">
+            <div class="week-row">
+              <div class="week-label">Semana 1</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Introducción al software CAD · Interfaz, vistas y sistemas de referencia</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 2</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Modelado de sólidos básicos · Extrusión, revolución y operaciones booleanas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 3</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Transformaciones digitales · Traslación, rotación y escalado con fundamento geométrico</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 4</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Trigonometría aplicada al diseño · Inclinaciones, pendientes y diagonales</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 5</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Cónicas en el diseño · Arcos parabólicos, cúpulas elípticas, superficies hiperbólicas</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 6</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Geometría fractal · Autosimilitud, recursividad, fractales en la naturaleza</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 7</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Construcción de fractales básicos · Sierpinski, Koch, Mandelbrot en herramientas digitales</div></div>
+            </div>
+            <div class="week-row">
+              <div class="week-label">Semana 8</div>
+              <div class="week-bar-wrap"><div class="week-bar dis">Proyecto integrador · Diseño con criterios geométricos, trigonométricos y estéticos</div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+       BIBLIOGRAFÍA
+  ═══════════════════════════════════════════ -->
+  <div class="bib-section">
+    <div class="bib-header" onclick="toggleBib()">
+      <div style="font-size:1.3rem">📚</div>
+      <div style="flex:1">
+        <div class="bib-header-title">Bibliografía y recursos</div>
+        <div class="bib-header-sub">Docentes · Estudiantes · Referencias del programa</div>
+      </div>
+      <div class="bib-chevron" id="bib-chevron">▾</div>
+    </div>
+    <div class="bib-body" id="bib-body" style="max-height:0;">
+      <div class="bib-body-inner">
+        <div class="bib-tabs">
+          <button class="bib-tab-btn" id="bib-tab-doc" onclick="switchBibTab('doc')">Para docentes</button>
+          <button class="bib-tab-btn" id="bib-tab-est" onclick="switchBibTab('est')">Para estudiantes</button>
+          <button class="bib-tab-btn" id="bib-tab-ref" onclick="switchBibTab('ref')">Referencias del programa</button>
+        </div>
+
+        <!-- Panel docentes -->
+        <div id="bib-doc" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Recursos para docentes</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Plataforma CREA · Grupo MATEMAC</div>
+              <div class="bib-author">ANEP – DGES</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Introdução à geometria espacial (4.ª ed.)</div>
+              <div class="bib-author">Carvalho, Paulo Cezar Pinto (2005) — SBM, Rio de Janeiro</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Geometría métrica: plano y espacio (3.ª ed.)</div>
+              <div class="bib-author">Fernández Val W. (2001) — Tradinco</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Geometría analítica y álgebra: curso teórico práctico</div>
+              <div class="bib-author">Fernández Val W. y Corradino Castro J. (2001) — Ediciones del Palacio</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Libro interactivo</div>
+              <div class="bib-title">Las cónicas <span style="font-size:.7rem;background:#edf7f4;color:#1a6b5a;padding:.1rem .4rem;border-radius:4px;margin-left:.3rem;">Recomendado</span></div>
+              <div class="bib-author">García Cebrian M. J. (2018) — Fondo Editorial Pascual Bravo</div>
+              <a class="bib-link" href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/libro_conicas-JS/index.html" target="_blank">proyectodescartes.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">GeoGebra — Herramientas y recursos</div>
+              <a class="bib-link" href="https://www.geogebra.org/" target="_blank">geogebra.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Software 3D</div>
+              <div class="bib-title">SketchUp — Modelado tridimensional</div>
+              <a class="bib-link" href="https://www.sketchup.com/" target="_blank">sketchup.com ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Geometría analítica</div>
+              <div class="bib-author">Lehmann C. H. (1996) — Limusa</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Los objetos fractales: forma, azar y dimensión (7.ª ed.)</div>
+              <div class="bib-author">Mandelbrot B. B. (2009) — Tusquets Editores</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Software CAD</div>
+              <div class="bib-title">Tinkercad — Diseño y modelado 3D</div>
+              <a class="bib-link" href="https://www.tinkercad.com/" target="_blank">tinkercad.com ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Software CAD</div>
+              <div class="bib-title">Onshape — Diseño CAD en línea</div>
+              <a class="bib-link" href="https://www.onshape.com/" target="_blank">onshape.com ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">Khan Academy en español</div>
+              <a class="bib-link" href="https://es.khanacademy.org/" target="_blank">es.khanacademy.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Webs interactivas</div>
+              <div class="bib-title">Webs interactivas de Matemáticas — GeoGebra (Navarra)</div>
+              <a class="bib-link" href="http://docentes.educacion.navarra.es/msadaall/geogebra/" target="_blank">docentes.educacion.navarra.es ↗</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Panel estudiantes -->
+        <div id="bib-est" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Recursos para estudiantes</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Geometría métrica: plano y espacio (3.ª ed.)</div>
+              <div class="bib-author">Fernández Val W. (2001) — Tradinco</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Libro interactivo</div>
+              <div class="bib-title">Las cónicas <span style="font-size:.7rem;background:#edf7f4;color:#1a6b5a;padding:.1rem .4rem;border-radius:4px;margin-left:.3rem;">Recomendado</span></div>
+              <div class="bib-author">García Cebrian M. J. (2018) — Fondo Editorial Pascual Bravo</div>
+              <a class="bib-link" href="https://proyectodescartes.org/iCartesiLibri/materiales_didacticos/libro_conicas-JS/index.html" target="_blank">proyectodescartes.org ↗</a>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-digital">🌐 Digital</div>
+              <div class="bib-title">GeoGebra — Herramientas y recursos</div>
+              <a class="bib-link" href="https://www.geogebra.org/" target="_blank">geogebra.org ↗</a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Panel referencias -->
+        <div id="bib-ref" class="bib-panel" style="display:none;">
+          <div class="subsection-title">Referencias bibliográficas del programa</div>
+          <div style="display:flex;flex-direction:column;gap:.75rem;">
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Uruguay en PISA 2015 — Informe de Resultados</div>
+              <div class="bib-author">ANEP (2017)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Marco conceptual de Matemática — Programa PISA Uruguay</div>
+              <div class="bib-author">ANEP (2022)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Programa de Educación Media Superior DGES-DGETP, tramo 7, grado 1°</div>
+              <div class="bib-author">ANEP (2023)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Orientaciones para el abordaje: Educación en Sexualidad (Res. N.º 708/024)</div>
+              <div class="bib-author">ANEP (2024)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">IA para enseñar, enseñar IA — Marco referencial docente sobre inteligencia artificial</div>
+              <div class="bib-author">Ceibal – ANEP (2025)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Estrategias de enseñanza: otra mirada al quehacer en el aula</div>
+              <div class="bib-author">Anijovich R. (2010) — Aique</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Capítulo</div>
+              <div class="bib-title">Fundamentos y método de la didáctica de las Matemáticas</div>
+              <div class="bib-author">Brousseau G. (1993) — en: Lecturas de didáctica de las matemáticas, escuela francesa (pp. 33–115)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Artículo</div>
+              <div class="bib-title">Tratamiento didáctico interdisciplinario de funciones matemáticas</div>
+              <div class="bib-author">Castillo Y. y Gamboa M. (2020) — Revista Didasc@lia</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">Didáctica Práctica para enseñanza media y superior (p. 164)</div>
+              <div class="bib-author">Fiore E. y Leymonié J. (2007) — Editorial Grupo Magro</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Libro</div>
+              <div class="bib-title">La educación matemática realista y su aplicación en el aula de clases</div>
+              <div class="bib-author">Mendoza R., Rocha V., Arbañil R. et al. (2023) — Editorial Mar Caribe</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-inst">🏛 Institucional</div>
+              <div class="bib-title">Educación y Derechos Humanos: orientaciones para el aula</div>
+              <div class="bib-author">Ministerio de Educación y Cultura – Uruguay (2019)</div>
+            </div>
+
+            <div class="bib-card">
+              <div class="bib-badge bib-libro">📖 Capítulo</div>
+              <div class="bib-title">La competencia matemática en PISA</div>
+              <div class="bib-author">Rico L. (2005) — en: La enseñanza de las matemáticas y el Informe PISA (pp. 21–40), Santillana</div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  Matemática CTA · 3° EMS CAD · DGES — Versión final Comisión de Programa · 3 horas semanales · Profesor: Lucas Barboza
+</footer>
+
+<script>
+  function toggleSection(id) {
+    const el = document.getElementById(id);
+    el.classList.toggle('open');
+  }
+
+  function expandAll() {
+    document.querySelectorAll('.section-block').forEach(b => b.classList.add('open'));
+  }
+
+  function collapseAll() {
+    document.querySelectorAll('.section-block').forEach(b => b.classList.remove('open'));
+  }
+
+  function switchTab(btn, prefix, tabName) {
+    const block = btn.closest('.section-block');
+    block.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    block.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    const panel = document.getElementById(prefix + '-' + tabName);
+    if (panel) panel.classList.add('active');
+  }
+
+  function toggleBib() {
+    const body = document.getElementById('bib-body');
+    const chev = document.getElementById('bib-chevron');
+    if (body.style.maxHeight === '0px' || body.style.maxHeight === '') {
+      body.style.maxHeight = '8000px';
+      chev.style.transform = 'rotate(180deg)';
+      switchBibTab('doc');
+    } else {
+      body.style.maxHeight = '0px';
+      chev.style.transform = '';
+    }
+  }
+
+  function switchBibTab(tab) {
+    ['doc','est','ref'].forEach(t => {
+      document.getElementById('bib-' + t).style.display = t === tab ? 'block' : 'none';
+      const btn = document.getElementById('bib-tab-' + t);
+      if (btn) {
+        btn.classList.toggle('active', t === tab);
+        if (t === tab) {
+          btn.style.background = '#1a1714';
+          btn.style.borderColor = '#1a1714';
+          btn.style.color = '#f5f2eb';
+        } else {
+          btn.style.background = '';
+          btn.style.borderColor = '';
+          btn.style.color = '';
+        }
+      }
+    });
+  }
+</script>
+</body>
+</html>
